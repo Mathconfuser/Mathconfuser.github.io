@@ -45,7 +45,7 @@
   <div class="publication-details">
     <div class="publication-summary">
       <span class="publication-main">
-        <span class="publication-title">Monk and Pieri rules for forest polynomials]{Monk and Pieri rules for forest polynomials</span>
+        <span class="publication-title">Monk and Pieri rules for forest polynomials</span>
         <span class="publication-authors">Haojun Bai,  Shu Xiao Li, and David G.L. Wang</span>
       </span>
       <span class="publication-actions" aria-label="Publication actions">
