@@ -41,6 +41,45 @@
   </div>
 </article>
 
+<article class="publication-item">
+  <div class="publication-details">
+    <div class="publication-summary">
+      <span class="publication-main">
+        <span class="publication-title">Monk and Pieri rules for forest polynomials]{Monk and Pieri rules for forest polynomials</span>
+        <span class="publication-authors">Haojun Bai,  Shu Xiao Li and David G.L. Wang</span>
+      </span>
+      <span class="publication-actions" aria-label="Publication actions">
+        <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
+        <a class="publication-action publication-link" href="https://arxiv.org/abs/2611.11321" target="_blank" rel="noopener">arXiv</a>
+      </span>
+    </div>
+    <div class="publication-abstract" hidden>
+      <p>
+       This article gives Pieri rules for forest polynomials and Monk rule for double forest polynomials. We construct binary relations $\lessdot_i$ and $\prec_i$ based on the local Tamari moves on indexed forests. These relations are explicit and constructive. For ordinary forest polynomials, the $h$- and $e$-Pieri rules are given by all chains of a fixed length along the cover relations, with certain restrictions on the left or right endpoints. For double forest polynomials, our Monk rule shows every off-diagonal degree-one structure coefficient is always a single positive root, whose weight is also controlled by Tamari moves. Additionally, we introduce an insertion algorithm on positive injective words that yields a Monk rule for the corresponding slide polynomials. Regrouping this rule along Sylvester classes gives an independent Monk rule for ordinary forest polynomials.
+      </p>
+    </div>
+  </div>
+</article>
 
+
+<article class="publication-item">
+  <div class="publication-details">
+    <div class="publication-summary">
+      <span class="publication-main">
+        <span class="publication-title">A proof of the Theta conjecture</span>
+        <span class="publication-authors">Haojun Bai,  Feng Gu,  Zhuowei Lin,  Dun Qiu and Minhao Zhang</span>
+      </span>
+      <span class="publication-actions" aria-label="Publication actions">
+        <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
+        <a class="publication-action publication-link" href="https://arxiv.org/abs/2611.12451" target="_blank" rel="noopener">arXiv</a>
+      </span>
+    </div>
+    <div class="publication-abstract" hidden>
+      <p>We prove the touching refinement of the Theta conjecture of Interdonato and Iraci, giving a formula for $\Theta_{e_\ell}\Theta_{e_k}\nabla E_{d,j}$ as a weighted sum over parking functions with decorated rises and valleys and touch number $j$.
+Summing over $j$ gives the Theta conjecture. As corollaries, we prove the valley Delta conjecture of Haglund, Remmel, and Wilson and its generalized version proposed by Qiu and Wilson. Our proof compares algebraic and combinatorial recurrences using an extension of the plethystic substitution $X\mapsto(q-1)X$ to quasisymmetric functions. The algebraic recurrence follows from an endomorphism constructed by D'Adderio, Interdonato, Iraci and Pagaria on the Dyck path algebra of Carlsson and Mellit. The combinatorial recurrence is obtained by introducing signed labels and deleting the main diagonal. The two recurrences have the same initial conditions, which identifies the corresponding generating functions.
+      </p>
+    </div>
+  </div>
+</article>
 
 
