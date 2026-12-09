@@ -5,7 +5,12 @@
     <div class="publication-summary">
       <span class="publication-main">
         <span class="publication-title">Principal specializations of Grothendieck polynomials</span>
-        <span class="publication-authors">Haojun Bai, Feng Gu, Peter L. Guo, and Jiaji Liu</span>
+        <span class="publication-authors">
+          <a href="#home">Haojun Bai</a>,
+          <a href="https://www.fgu-math.com/">Feng Gu</a>,
+          <a href="https://peter-guo.com/">Peter L. Guo</a>, and
+          <a href="https://www.jiajiliu.com/">Jiaji Liu</a>
+        </span>
       </span>
       <span class="publication-actions" aria-label="Publication actions">
         <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
@@ -26,7 +31,10 @@
     <div class="publication-summary">
       <span class="publication-main">
         <span class="publication-title">$K$-$k$-Schur functions are $k$-Schur positive</span>
-        <span class="publication-authors">Haojun Bai,  Peter L. Guo</span>
+        <span class="publication-authors">
+          <a href="#home">Haojun Bai</a>,
+          <a href="https://peter-guo.com/">Peter L. Guo</a>
+        </span>
       </span>
       <span class="publication-actions" aria-label="Publication actions">
         <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
@@ -46,7 +54,11 @@
     <div class="publication-summary">
       <span class="publication-main">
         <span class="publication-title">Monk and Pieri rules for forest polynomials</span>
-        <span class="publication-authors">Haojun Bai,  Shu Xiao Li, and David G.L. Wang</span>
+        <span class="publication-authors">
+          <a href="#home">Haojun Bai</a>,
+          <a href="https://faculty.sdu.edu.cn/LISHUXIAO/zh_CN/index.htm">Shu Xiao Li</a>, and
+          <a href="https://math.bit.edu.cn/szdw/jgml/sxgcx/wgl/index.htm">David G.L. Wang</a>
+        </span>
       </span>
       <span class="publication-actions" aria-label="Publication actions">
         <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
@@ -67,7 +79,13 @@
     <div class="publication-summary">
       <span class="publication-main">
         <span class="publication-title">A proof of the Theta conjecture</span>
-        <span class="publication-authors">Haojun Bai,  Feng Gu,  Zhuowei Lin,  Dun Qiu, and Minhao Zhang</span>
+        <span class="publication-authors">
+          <a href="#home">Haojun Bai</a>,
+          <a href="https://www.fgu-math.com/">Feng Gu</a>,
+          <a href="https://zhuoweilin.com/">Zhuowei Lin</a>,
+          <a href="https://qiudun123.github.io/">Dun Qiu</a>, and
+          <a href="https://crapenter-cheung.github.io/">Minhao Zhang</a>
+        </span>
       </span>
       <span class="publication-actions" aria-label="Publication actions">
         <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
