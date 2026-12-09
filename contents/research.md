@@ -32,7 +32,7 @@
       <span class="publication-main">
         <span class="publication-title">$K$-$k$-Schur functions are $k$-Schur positive</span>
         <span class="publication-authors">
-          <a href="#home">Haojun Bai</a>,
+          <a href="#home">Haojun Bai</a>, and
           <a href="https://peter-guo.com/">Peter L. Guo</a>
         </span>
       </span>
