@@ -12,7 +12,7 @@
           <a href="https://www.jiajiliu.com/">Jiaji Liu</a>
         </span>
       </span>
-      <span class="publication-actions publication-actions-with-game" aria-label="Publication actions">
+      <span class="publication-actions" aria-label="Publication actions">
         <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
         <a class="publication-action publication-link" href="https://arxiv.org/abs/2605.10276" target="_blank" rel="noopener">arXiv</a>
         <a class="publication-action publication-link" href="games/pipe-dreams/" aria-label="Game: Pipe Dreams">Game</a>

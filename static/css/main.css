@@ -360,24 +360,8 @@ section .main-body {
 .publication-actions {
     display: flex;
     flex: 0 0 auto;
-    gap: 0.45rem;
-    opacity: 0;
-    transform: translateY(-2px);
-    transition: opacity 160ms ease, transform 160ms ease;
-}
-
-.publication-actions-with-game {
     flex-wrap: wrap;
-    opacity: 1;
-    transform: none;
-}
-
-.publication-details:hover .publication-actions,
-.publication-details:focus-within .publication-actions,
-.publication-details[open] .publication-actions,
-.publication-details.is-open .publication-actions {
-    opacity: 1;
-    transform: translateY(0);
+    gap: 0.45rem;
 }
 
 .publication-action {
@@ -569,8 +553,6 @@ footer a:focus {
 
     .publication-actions {
         margin-top: 0.75rem;
-        opacity: 1;
-        transform: none;
     }
 
     .last-updated {
