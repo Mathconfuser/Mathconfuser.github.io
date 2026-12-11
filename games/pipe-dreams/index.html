@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore marked reduced pipe dreams, principal specializations, and the reduction map.">
+    <title>Pipe Dreams | Haojun Bai</title>
+    <link rel="icon" href="../../static/assets/favicon.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="../../static/css/main.css">
+    <link rel="stylesheet" href="pipe-dreams.css">
+    <script src="pipe-dreams.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="pipe-page-nav" id="mainNav" aria-label="Site navigation">
+            <a class="navbar-brand fw-bold" href="../../#home">Haojun Bai</a>
+            <a class="pipe-page-back" href="../../#research">← Research</a>
+        </nav>
+    </header>
+    <main class="pipe-page-main">
+        <section id="principal-puzzle" aria-labelledby="pp-heading" lang="en">
+            <header class="pp-head">
+                <h1 class="pp-title" id="pp-heading">Pipe Dreams</h1>
+                <p class="pp-lead">Collect marked reduced pipe dreams and sum their weights to find the principal specialization.</p>
+                <div class="pp-levels" role="group" aria-label="Target permutation">
+                    <button class="cursor-interaction" type="button" data-level="0" aria-pressed="true">132</button>
+                    <button class="cursor-interaction" type="button" data-level="1" aria-pressed="false">2143</button>
+                    <button class="cursor-interaction" type="button" data-level="2" aria-pressed="false">35142</button>
+                    <button class="cursor-interaction" type="button" data-level="3" aria-pressed="false">1423</button>
+                    <button class="cursor-interaction" type="button" data-command="custom" aria-expanded="false" aria-controls="pp-custom-form">Custom…</button>
+                </div>
+                <form id="pp-custom-form" class="pp-custom" data-role="custom-form" hidden>
+                    <div class="pp-actions">
+                        <input id="pp-custom-word" data-role="custom-word" type="text" inputmode="numeric" maxlength="32" autocomplete="off"
+                            aria-label="Custom permutation" aria-describedby="pp-custom-hint pp-custom-error" placeholder="e.g. 25134">
+                        <button type="submit" class="pp-primary cursor-interaction">Play permutation</button>
+                    </div>
+                    <p id="pp-custom-hint">Enter the digits 1 through <var>n</var> once each, with 1 ≤ <var>n</var> ≤ 5.</p>
+                    <p id="pp-custom-error" data-role="custom-error" role="alert" hidden></p>
+                </form>
+                <div class="pp-actions pp-steps" role="group" aria-label="Game steps">
+                    <button class="cursor-interaction" type="button" data-command="build" aria-pressed="true">1 · Collect pipe dreams</button>
+                    <button class="cursor-interaction" type="button" data-command="review" aria-pressed="false" disabled>2 · Removable pipes</button>
+                    <button class="cursor-interaction" type="button" data-command="inspect" aria-pressed="false" hidden>Inspect the reduction map</button>
+                </div>
+            </header>
+
+            <div class="pp-play">
+                <div class="pp-board-side">
+                    <p class="pp-board-title" data-role="board-title" aria-live="polite">Pipes enter from the top and exit on the left.</p>
+                    <div class="pp-board">
+                        <canvas width="840" height="840" role="img" aria-label="Pipe dream board">Use the tile buttons to change the exit order.</canvas>
+                        <div class="pp-tiles" role="group" aria-label="Editable tiles"></div>
+                    </div>
+                    <p class="pp-legend"><span><b>×</b> Crossing tile</span><span><b>β</b> Marked bumping tile</span></p>
+                    <div class="pp-actions pp-case-nav" data-role="case-nav" aria-label="Browse collected pipe dreams" role="group" hidden>
+                        <button class="cursor-interaction" type="button" data-command="previous">Previous</button>
+                        <output data-role="case-number" aria-live="polite"></output>
+                        <button class="cursor-interaction" type="button" data-command="next">Next</button>
+                    </div>
+                </div>
+
+                <div class="pp-score" data-role="build-panel">
+                    <div class="pp-permutation"><span>Target permutation</span><div class="pp-digits" data-role="target"></div></div>
+                    <div class="pp-permutation"><span>Exit order</span><div class="pp-digits" data-role="current" aria-live="polite"></div></div>
+                    <p class="pp-progress">Collected <output class="pp-count" data-role="progress" aria-live="polite">0 / 3</output></p>
+                    <div class="pp-coefficients" data-role="coefficients" aria-label="Counts by weight"></div>
+                    <p class="pp-formula"><span data-role="formula-label">Weight sum</span><output data-role="formula" aria-live="polite">0</output></p>
+                    <div class="pp-actions">
+                        <button class="pp-primary cursor-interaction" type="button" data-command="collect" disabled>Collect</button>
+                        <button class="cursor-interaction" type="button" data-command="hint">Hint</button>
+                        <button class="cursor-interaction" type="button" data-command="clear">Clear board</button>
+                    </div>
+                    <p class="pp-feedback" data-role="feedback" aria-live="polite"></p>
+                </div>
+
+                <div class="pp-score" data-role="review-panel" hidden>
+                    <div class="pp-review-head">
+                        <h3 id="pp-removal-heading" data-role="removal-heading">Select all removable pipes</h3>
+                        <output data-role="review-progress" aria-live="polite"></output>
+                    </div>
+                    <div class="pp-actions pp-pipe-options" data-role="identification-options" role="group" aria-labelledby="pp-removal-heading">
+                        <div class="pp-actions" data-role="pipe-options"></div>
+                        <button class="cursor-interaction" type="button" data-command="none" aria-pressed="false">No removable pipes</button>
+                    </div>
+                    <button class="pp-primary cursor-interaction" type="button" data-command="judge" disabled>Check</button>
+                    <p class="pp-feedback" data-role="judgment" aria-live="polite"></p>
+                    <section class="pp-reduction" data-role="reduction-panel" aria-labelledby="pp-reduction-heading" hidden>
+                        <div class="pp-review-head">
+                            <h3 id="pp-reduction-heading">Reduction map Φ</h3>
+                            <output data-role="reduction-progress" aria-live="polite"></output>
+                        </div>
+                        <p class="pp-feedback" data-role="reduction-note" aria-live="polite"></p>
+                        <div class="pp-actions pp-pipe-options" data-role="reduction-pipes" role="group" aria-label="Pipe to delete"></div>
+                        <div class="pp-actions">
+                            <button class="pp-primary cursor-interaction" type="button" data-command="delete">Delete pipe</button>
+                            <button class="cursor-interaction" type="button" data-command="merge" disabled>Merge tiles</button>
+                            <button class="cursor-interaction" type="button" data-command="restart-reduction" hidden>Reset reduction</button>
+                        </div>
+                        <p class="pp-formula" data-role="reduced-word" aria-live="polite" hidden><span>Subword</span><output data-role="subword"></output><span>· Weight</span><output data-role="reduced-weight"></output></p>
+                    </section>
+                    <details class="pp-guide">
+                        <summary class="cursor-interaction">Removability conditions</summary>
+                        <ol>
+                            <li>The pipe traverses every crossing tile in its entry column. That column has no marked bumping tiles.</li>
+                            <li>For each crossing tile on the pipe, check the tile directly above it, if present. It cannot be an unmarked bumping tile.</li>
+                            <li>The pipe traverses no marked bumping tiles.</li>
+                        </ol>
+                    </details>
+                    <section class="pp-cores" data-role="cores" aria-labelledby="pp-core-heading" hidden>
+                        <h3 id="pp-core-heading">Core pipe dreams <output class="pp-count" data-role="core-count"></output></h3>
+                        <div class="pp-actions pp-thumbnails" data-role="gallery"></div>
+                        <p class="pp-formula" data-role="core-formula" hidden><span data-role="core-label"></span><output data-role="core-value" aria-live="polite"></output></p>
+                        <p class="pp-formula" data-role="coefficient-formula" hidden><span data-role="coefficient-label"></span><output data-role="coefficient-value" aria-live="polite"></output></p>
+                    </section>
+                </div>
+
+                <div class="pp-score pp-inspection" data-role="inspection-panel" hidden>
+                    <div class="pp-review-head">
+                        <h3>The 1423 pattern</h3>
+                        <output data-role="occurrence"></output>
+                    </div>
+                    <p data-role="image-summary"></p>
+                    <div class="pp-actions" data-role="missing-options" role="group" aria-label="Core pipe dreams outside the image of Φ"></div>
+                    <p data-role="missing-detail" aria-live="polite"></p>
+                    <div class="pp-actions">
+                        <button class="cursor-interaction" type="button" data-command="augment" aria-pressed="false" hidden>Apply Ψ₂</button>
+                    </div>
+                    <p class="pp-formula">
+                        <span data-role="inspection-upsilon"></span><output data-role="inspection-principal"></output>
+                        <span>Subword core weight sum</span><output data-role="inspection-sum"></output>
+                    </p>
+                    <p><a href="https://arxiv.org/html/2605.10276v1#S3.SS3" target="_blank" rel="noopener">The augmenting algorithm, §3.3</a></p>
+                </div>
+            </div>
+
+            <details class="pp-paper">
+                <summary>Principal specializations</summary>
+                <p>At <var>x</var><sub><var>i</var></sub> = 1, a marked reduced pipe dream with <var>k</var> marked bumping tiles contributes β<sup><var>k</var></sup> to the principal specialization Υ<sub><var>w</var></sub>(β).</p>
+                <p>A core pipe dream has no removable pipes. For a 1423-avoiding permutation, the weight sum of its core pipe dreams gives the pattern expansion coefficient <var>c</var><sub><var>w</var></sub>(β).</p>
+                <p data-role="expansion" hidden>The subwords (2, 4, 3) and (1, 4, 3) of 2143 both have pattern 132, giving Υ₂₁₄₃(β) = 1 + 2(1 + β) + (β + β²).</p>
+                <p><a href="https://arxiv.org/html/2605.10276v1#S3.SS2" target="_blank" rel="noopener">Principal specializations of Grothendieck polynomials, §3.2</a></p>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

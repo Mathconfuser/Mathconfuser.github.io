@@ -366,6 +366,12 @@ section .main-body {
     transition: opacity 160ms ease, transform 160ms ease;
 }
 
+.publication-actions-with-game {
+    flex-wrap: wrap;
+    opacity: 1;
+    transform: none;
+}
+
 .publication-details:hover .publication-actions,
 .publication-details:focus-within .publication-actions,
 .publication-details[open] .publication-actions,
