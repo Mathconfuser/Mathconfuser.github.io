@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Play with Tamari moves, Pieri chains and word insertion for indexed forests.">
+    <title>Forest Polynomials | Haojun Bai</title>
+    <link rel="icon" href="../../static/assets/favicon.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="../../static/css/main.css">
+    <link rel="stylesheet" href="forest.css">
+    <script src="forest-engine.js" defer></script>
+    <script src="poset.js" defer></script>
+    <script src="collection.js" defer></script>
+    <script src="equivariant-engine.js" defer></script>
+    <script src="diagonal-guide.js" defer></script>
+    <script src="equivariant.js" defer></script>
+    <script src="insertion-engine.js" defer></script>
+    <script src="insertion-results.js" defer></script>
+    <script src="insertion.js" defer></script>
+    <script src="forest.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="fg-nav" id="mainNav" aria-label="Site navigation">
+            <a class="navbar-brand fw-bold" href="../../#home">Haojun Bai</a>
+            <a href="../../#research">← Research</a>
+        </nav>
+    </header>
+    <main class="fg-shell">
+        <header class="fg-head">
+            <h1>Forest Polynomials</h1>
+            <p>Explore indexed forests, their covers and their multiplication rules.</p>
+        </header>
+        <form class="fg-settings" id="forest-settings">
+            <label>Forest code <input name="code" type="text" placeholder="ex. 1,0,1" size="13" autocomplete="off" spellcheck="false" aria-describedby="code-guide"></label>
+            <label>Index <i>i</i> <input name="index" type="number" min="1" max="8" placeholder="ex. 2" autocomplete="off"></label>
+            <button type="submit">Apply</button>
+            <label class="fg-example">Examples
+                <select name="example">
+                    <option value="">Choose a forest</option>
+                    <option value="1,0,1" selected>Two forks · (1, 0, 1)</option>
+                    <option value="1" data-index="1">Single fork · (1)</option>
+                    <option value="2">Left comb · (2)</option>
+                    <option value="2,1">Three forks · (2, 1)</option>
+                    <option value="2,0,0,1">Comb and fork · (2, 0, 0, 1)</option>
+                    <option value="0">All single leaves · (0)</option>
+                    <option value="0,3,0,1" data-index="4">Word insertion · (0, 3, 0, 1) · i = 4</option>
+                    <option value="0,3,0,1,1,0,0,2" data-index="4">Insertion with collisions · i = 4</option>
+                </select>
+            </label>
+            <details id="code-guide"><summary>How to read a code</summary><p>The entry at position <i>j</i> counts the internal nodes whose leftmost leaf is <i>j</i>. For example, (1, 0, 1) gives the trees (1 ∨ 2) and (3 ∨ 4), followed by single leaves. Omit trailing zeros. Enter up to eight nonnegative entries with a total of at most seven internal nodes.</p></details>
+            <output role="status" id="settings-status"></output>
+        </form>
+        <nav class="fg-chapters" aria-label="Game stages">
+            <a href="#poset"><span>1</span> Forest poset</a>
+            <a href="#monk"><span>2</span> Ordinary Monk</a>
+            <a href="#pieri"><span>3</span> Pieri rule</a>
+            <a href="#equivariant"><span>4</span> Equivariant Monk</a>
+            <a href="#insertion"><span>5</span> Word insertion</a>
+        </nav>
+        <div id="poset" class="fg-chapter"></div>
+        <div id="monk" class="fg-chapter" hidden></div>
+        <div id="pieri" class="fg-chapter" hidden></div>
+        <div id="equivariant" class="fg-chapter" hidden></div>
+        <div id="insertion" class="fg-chapter" hidden></div>
+        <p id="next-stage" hidden><a></a></p>
+        <noscript>Enable JavaScript to play.</noscript>
+        <footer class="fg-footer">
+            <cite>Monk and Pieri rules for forest polynomials</cite>
+            <a href="https://arxiv.org/abs/2611.11321">arXiv ↗</a>
+        </footer>
+    </main>
+</body>
+</html>

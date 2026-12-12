@@ -64,6 +64,7 @@
       <span class="publication-actions" aria-label="Publication actions">
         <button type="button" class="publication-action publication-abstract-toggle" aria-expanded="false">Abstract</button>
         <a class="publication-action publication-link" href="https://arxiv.org/abs/2611.11321" target="_blank" rel="noopener">arXiv</a>
+        <a class="publication-action publication-link" href="games/forest-polynomials/" aria-label="Game: Forest Polynomials">Game</a>
       </span>
     </div>
     <div class="publication-abstract" hidden>
